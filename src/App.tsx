@@ -1,15 +1,23 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import InterviewRoom from "./pages/InterviewRoom";
-import InterviewReport from "./pages/InterviewReport";
-import HRDashboard from "./pages/HRDashboard";
-import NotFound from "./pages/NotFound";
+
+const Index = lazy(() => import("./pages/Index"));
+const InterviewRoom = lazy(() => import("./pages/InterviewRoom"));
+const InterviewReport = lazy(() => import("./pages/InterviewReport"));
+const HRDashboard = lazy(() => import("./pages/HRDashboard"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
+
+const RouteFallback = () => (
+  <div className="min-h-screen flex items-center justify-center bg-background text-muted-foreground text-sm">
+    Loading...
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -17,14 +25,16 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/interview" element={<InterviewRoom />} />
-          <Route path="/interview/report/:interviewId" element={<InterviewReport />} />
-          <Route path="/hr" element={<HRDashboard />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/interview" element={<InterviewRoom />} />
+            <Route path="/interview/report/:interviewId" element={<InterviewReport />} />
+            <Route path="/hr" element={<HRDashboard />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
