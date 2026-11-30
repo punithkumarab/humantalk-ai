@@ -14,6 +14,10 @@ const mockSpeak = vi.fn().mockResolvedValue(undefined);
 const mockStopSpeak = vi.fn();
 
 vi.mock("@/integrations/supabase/client", () => ({
+  supabaseUrl: "https://example.supabase.co",
+  supabaseAnonKey: "test-anon-key",
+  isSupabaseConfigured: true,
+  supabaseConfigError: null,
   supabase: {
     from: () => ({
       insert: () => ({

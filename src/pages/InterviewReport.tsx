@@ -19,7 +19,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { supabase } from "@/integrations/supabase/client";
+import {
+  supabase,
+  supabaseUrl,
+  supabaseAnonKey,
+  isSupabaseConfigured,
+  supabaseConfigError,
+} from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
   isLocalInterviewId,
@@ -188,15 +194,23 @@ const InterviewReportPage = () => {
   const generateReport = async () => {
     if (!interviewId) return;
 
+    if (!isSupabaseConfigured) {
+      toast.error(
+        supabaseConfigError ||
+          "Backend environment variables (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY) are not configured."
+      );
+      return;
+    }
+
     setIsGenerating(true);
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-interview-report`,
+        `${supabaseUrl}/functions/v1/generate-interview-report`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            Authorization: `Bearer ${supabaseAnonKey}`,
           },
           body: JSON.stringify({ interviewId }),
         }

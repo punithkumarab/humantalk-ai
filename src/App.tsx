@@ -19,11 +19,25 @@ const RouteFallback = () => (
   </div>
 );
 
+const isMissingSupabaseEnvInDev =
+  import.meta.env.DEV &&
+  (!import.meta.env.VITE_SUPABASE_URL?.trim() ||
+    (!import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() &&
+      !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()));
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      {isMissingSupabaseEnvInDev && (
+        <div
+          role="alert"
+          className="bg-destructive/15 border-b border-destructive/30 px-4 py-2 text-center text-xs font-medium text-destructive"
+        >
+          Missing Supabase configuration: set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file.
+        </div>
+      )}
       <BrowserRouter>
         <Suspense fallback={<RouteFallback />}>
           <Routes>

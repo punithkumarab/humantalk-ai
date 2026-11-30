@@ -3,7 +3,12 @@ import { Upload, FileText, CheckCircle, AlertCircle, Loader2, RotateCcw, X } fro
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import {
+  supabase,
+  supabaseUrl,
+  supabaseAnonKey,
+  isSupabaseConfigured,
+} from "@/integrations/supabase/client";
 
 interface ResumeUploadProps {
   onResumeAnalyzed: (analysis: ResumeAnalysis) => void;
@@ -115,9 +120,7 @@ const ResumeUpload = ({ onResumeAnalyzed, onResumeCleared }: ResumeUploadProps) 
       setRawTextCache(extractedText);
     }
 
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-    const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-    if (!supabaseUrl || !supabaseKey) {
+    if (!isSupabaseConfigured) {
       const msg = "AI resume service is not configured. You can still attach your resume locally.";
       setError(msg);
       toast.warning(msg);
@@ -167,7 +170,7 @@ const ResumeUpload = ({ onResumeAnalyzed, onResumeCleared }: ResumeUploadProps) 
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${supabaseKey}`,
+          Authorization: `Bearer ${supabaseAnonKey}`,
         },
         body: JSON.stringify({
           resumeText,

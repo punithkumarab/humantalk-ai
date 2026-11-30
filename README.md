@@ -155,17 +155,9 @@ npm install
 npm run dev
 ```
 
-Or bind explicitly to IPv4 on port `5173`:
-
-```bash
-npm run dev -- --host 127.0.0.1 --port 5173
-```
-
 The application will be available locally at:
 
-- **Localhost (default `vite.config.ts` port):** [http://localhost:8080/](http://localhost:8080/)
-- **Localhost (IPv4 port `5173`):** [http://127.0.0.1:5173/](http://127.0.0.1:5173/) / [http://localhost:5173/](http://localhost:5173/)
-- **Production preview (`npm run preview`):** [http://localhost:4173/](http://localhost:4173/)
+- **Localhost:** [http://127.0.0.1:5173/](http://127.0.0.1:5173/)
 
 ## 📜 Available Commands
 
@@ -272,9 +264,9 @@ dist/
 
 1. Push the project to GitHub.
 2. Sign in to Vercel.
-3. Click **Add New Project**.
-4. Import the GitHub repository.
-5. Add the required Supabase environment variables.
+3. Click **Add New Project** and import the GitHub repository.
+4. Vercel will use [vercel.json](vercel.json) for SPA client-side routing (`/(.*) -> /index.html`).
+5. Under **Settings → Environment Variables**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 6. Click **Deploy**.
 
 ### Deploy on Netlify
@@ -314,7 +306,7 @@ bun install --frozen-lockfile && bun run build
 dist
 ```
 
-5. Leave the start command empty, add a rewrite rule (`/*` → `/index.html`) for React Router, and configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+5. Leave the start command empty, add a rewrite rule (`/*` → `/index.html`) for React Router, and configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
 ## ⚖️ Responsible AI and Ethical Considerations
 
