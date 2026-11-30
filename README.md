@@ -134,7 +134,7 @@ npm --version
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/punithkumar0927-ctrl/humantalk-ai.git](https://github.com/punithkumar0927-ctrl/humantalk-ai.git)
+git clone https://github.com/punithkumarab/humantalk-ai.git
 ```
 
 ### 2. Navigate to the Project Directory
@@ -155,11 +155,17 @@ npm install
 npm run dev
 ```
 
-The application will be available at the local URL shown in your terminal, usually:
+Or bind explicitly to IPv4 on port `5173`:
 
-```text
-http://localhost:5173
+```bash
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
+
+The application will be available locally at:
+
+- **Localhost (default `vite.config.ts` port):** [http://localhost:8080/](http://localhost:8080/)
+- **Localhost (IPv4 port `5173`):** [http://127.0.0.1:5173/](http://127.0.0.1:5173/) / [http://localhost:5173/](http://localhost:5173/)
+- **Production preview (`npm run preview`):** [http://localhost:4173/](http://localhost:4173/)
 
 ## 📜 Available Commands
 
@@ -292,6 +298,24 @@ dist
 7. Add the required Supabase environment variables.
 8. Deploy the application.
 
+### Deploy on Render (Static Site)
+
+1. Push the project to GitHub.
+2. In Render, create a new **Static Site** (do **not** use a Python Web Service or `gunicorn app:app`; alternatively use the included `render.yaml` Blueprint).
+3. Set the build command:
+
+```text
+bun install --frozen-lockfile && bun run build
+```
+
+4. Set the publish directory:
+
+```text
+dist
+```
+
+5. Leave the start command empty, add a rewrite rule (`/*` → `/index.html`) for React Router, and configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
 ## ⚖️ Responsible AI and Ethical Considerations
 
 HumanTalk AI should be used responsibly in recruitment.
@@ -352,14 +376,14 @@ Add screenshots of your application here:
 
 ## 👨‍💻 Author
 
-**Punith Kumar AB**
+**Punith Kumar A.B**
 
-B.E. Artificial Intelligence and Machine Learning
+B.E. in Artificial Intelligence and Machine Learning Engineering  
+Davanagere, Karnataka, India
 
-- GitHub: [[@punithkumarab](https://github.com/punithkumarab)](https://github.com/punithkumarab)
-- Portfolio: Add your portfolio link
-- LinkedIn: Add your LinkedIn profile link
-- Email: Add your email address
+- GitHub: [@punithkumarab](https://github.com/punithkumarab)
+- LinkedIn: [punithkumarab](https://www.linkedin.com/in/punithkumarab/)
+- Email: [punithkumar0927@gmail.com](mailto:punithkumar0927@gmail.com)
 
 ## 📜 License
 
