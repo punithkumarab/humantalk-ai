@@ -356,7 +356,7 @@ Add screenshots of your application here:
 
 B.E. Artificial Intelligence and Machine Learning
 
-- GitHub: [@punithkumar0927-ctrl](https://github.com/punithkumar0927-ctrl)
+- GitHub: [[@punithkumarab](https://github.com/punithkumarab)](https://github.com/punithkumarab)
 - Portfolio: Add your portfolio link
 - LinkedIn: Add your LinkedIn profile link
 - Email: Add your email address
