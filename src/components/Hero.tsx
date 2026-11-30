@@ -7,7 +7,15 @@ import DemoVideoModal from "./DemoVideoModal";
 
 const Hero = () => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const [selectedType, setSelectedType] = useState<string | null>(null);
   const navigate = useNavigate();
+
+  const handleStartInterview = () => {
+    const target = selectedType
+      ? `/interview?type=${encodeURIComponent(selectedType)}`
+      : "/interview";
+    navigate(target);
+  };
 
   return (
     <>
@@ -49,7 +57,7 @@ const Hero = () => {
               variant="hero" 
               size="xl" 
               className="group"
-              onClick={() => navigate("/interview")}
+              onClick={handleStartInterview}
             >
               Start Your Interview
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -67,7 +75,10 @@ const Hero = () => {
 
           {/* Interview Type Selector */}
           <div className="animate-fade-up" style={{ animationDelay: "0.4s" }}>
-            <InterviewTypeSelector />
+            <InterviewTypeSelector
+              selectedType={selectedType}
+              onSelectType={setSelectedType}
+            />
           </div>
         </div>
       </div>

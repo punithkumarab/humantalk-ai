@@ -29,8 +29,25 @@ const interviewTypes = [
   },
 ];
 
-const InterviewTypeSelector = () => {
-  const [selected, setSelected] = useState<string | null>(null);
+interface InterviewTypeSelectorProps {
+  selectedType?: string | null;
+  onSelectType?: (typeId: string) => void;
+}
+
+const InterviewTypeSelector = ({
+  selectedType,
+  onSelectType,
+}: InterviewTypeSelectorProps) => {
+  const [internalSelected, setInternalSelected] = useState<string | null>(null);
+  const selected = selectedType !== undefined ? selectedType : internalSelected;
+
+  const handleSelect = (typeId: string) => {
+    if (onSelectType) {
+      onSelectType(typeId);
+    } else {
+      setInternalSelected(typeId);
+    }
+  };
 
   return (
     <div className="w-full max-w-3xl mx-auto">
@@ -44,8 +61,9 @@ const InterviewTypeSelector = () => {
 
           return (
             <button
+              type="button"
               key={type.id}
-              onClick={() => setSelected(type.id)}
+              onClick={() => handleSelect(type.id)}
               className={cn(
                 "group relative flex flex-col items-center p-5 rounded-xl border-2 transition-all duration-300",
                 "bg-card hover:bg-accent/50",

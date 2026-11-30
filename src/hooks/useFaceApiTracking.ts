@@ -75,7 +75,13 @@
    const faceNotDetectedStartRef = useRef<number | null>(null);
    const eyesClosedStartRef = useRef<number | null>(null);
    const lookingAwayStartRef = useRef<number | null>(null);
- 
+   const isModelLoadedRef = useRef(false);
+   const onGazeDeviationRef = useRef(onGazeDeviation);
+
+   useEffect(() => {
+     onGazeDeviationRef.current = onGazeDeviation;
+   }, [onGazeDeviation]);
+
    const addGazeEvent = useCallback((event: GazeEvent) => {
      setState((prev) => ({
        ...prev,
@@ -86,17 +92,19 @@
            : prev.gazeDeviationCount,
        lastGazeEvent: event,
      }));
-     onGazeDeviation?.(event);
-   }, [onGazeDeviation]);
- 
+     onGazeDeviationRef.current?.(event);
+   }, []);
+
    // Load face-api.js models
    const loadModels = useCallback(async () => {
+     if (isModelLoadedRef.current) return true;
      try {
        await Promise.all([
          faceapi.nets.tinyFaceDetector.loadFromUri(modelsPath),
          faceapi.nets.faceLandmark68TinyNet.loadFromUri(modelsPath),
          faceapi.nets.faceExpressionNet.loadFromUri(modelsPath),
        ]);
+       isModelLoadedRef.current = true;
        setState((prev) => ({ ...prev, isModelLoaded: true }));
        console.log("Face-api models loaded successfully");
        return true;
@@ -163,7 +171,7 @@
  
    // Detect faces and analyze
    const detectFace = useCallback(async () => {
-     if (!videoRef.current || !state.isModelLoaded) return;
+     if (!videoRef.current || !isModelLoadedRef.current) return;
  
      const video = videoRef.current;
      if (video.paused || video.ended || video.readyState < 2) return;
@@ -322,7 +330,7 @@
      } catch (error) {
        console.error("Face detection error:", error);
      }
-   }, [state.isModelLoaded, addGazeEvent]);
+   }, [addGazeEvent]);
  
    const startTracking = useCallback(async (existingStream?: MediaStream) => {
      try {

@@ -21,6 +21,11 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import {
+  isLocalInterviewId,
+  getLocalInterviewSession,
+  buildLocalInterviewReport,
+} from "@/lib/interviewSession";
 
 interface InterviewReport {
   id: string;
@@ -121,6 +126,27 @@ const InterviewReportPage = () => {
     const fetchReportAndInterview = async () => {
       if (!interviewId) {
         setError("No interview ID provided");
+        setIsLoading(false);
+        return;
+      }
+
+      if (isLocalInterviewId(interviewId)) {
+        const localSession = getLocalInterviewSession(interviewId);
+        if (!localSession) {
+          setError("Local interview session not found.");
+          setIsLoading(false);
+          return;
+        }
+        setInterview({
+          id: localSession.id,
+          interview_type: localSession.interview_type,
+          status: localSession.status,
+          duration_seconds: localSession.duration_seconds,
+          started_at: localSession.started_at,
+          completed_at: localSession.completed_at,
+          resume_analysis: localSession.resume_analysis,
+        });
+        setReport(buildLocalInterviewReport(localSession));
         setIsLoading(false);
         return;
       }
